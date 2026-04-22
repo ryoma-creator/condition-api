@@ -2,6 +2,8 @@ from http.server import BaseHTTPRequestHandler
 import json
 import os
 import stripe
+from dotenv import load_dotenv
+load_dotenv()  # ローカルでは.envを読む、Vercelでは環境変数を使う
 
 stripe.api_key = os.environ.get("STRIPE_SECRET_KEY")
 

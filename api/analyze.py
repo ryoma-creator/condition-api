@@ -2,6 +2,8 @@ from http.server import BaseHTTPRequestHandler
 import json
 import os
 from openai import OpenAI
+from dotenv import load_dotenv
+load_dotenv()  # ローカルでは.envを読む、Vercelでは環境変数を使う
 
 # APIキーはVercelの環境変数に入れる（コードに書かない）
 client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
