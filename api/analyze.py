@@ -10,6 +10,10 @@ client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
 
 class handler(BaseHTTPRequestHandler):
 
+    def do_GET(self):
+        self._respond(200, {"status": "ok", "message": "analyze API is running"})
+
+
     def do_POST(self):
         # リクエストのJSONを読み取る
         length = int(self.headers.get("Content-Length", 0))
